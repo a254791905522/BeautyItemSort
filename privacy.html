@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy — Beauties Item Sort</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(180deg, #f0f8ec 0%, #e4f2e0 50%, #f8fcf6 100%);
+            color: #3d5c48;
+            line-height: 1.65;
+        }
+
+        .header-band {
+            background: linear-gradient(135deg, #5cb86c 0%, #3a9a4a 100%);
+            color: #fff;
+            padding: 32px 20px 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header-band::after {
+            content: "";
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            right: 0;
+            height: 24px;
+            background: #f0f8ec;
+            border-radius: 24px 24px 0 0;
+        }
+
+        .header-band h1 {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header-band p {
+            font-size: 0.9rem;
+            opacity: 0.92;
+            margin-top: 8px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .main {
+            max-width: 640px;
+            margin: 0 auto;
+            padding: 8px 20px 64px;
+        }
+
+        .at-a-glance {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 28px;
+        }
+
+        .badge {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            padding: 10px 16px;
+            border-radius: 12px;
+            background: #fff;
+            border: 1px solid rgba(100, 170, 110, 0.4);
+            color: #2d6b3a;
+            box-shadow: 0 4px 14px rgba(80, 140, 90, 0.1);
+        }
+
+        .badge.rose {
+            border-color: rgba(200, 120, 150, 0.45);
+            color: #9a4060;
+        }
+
+        .statement {
+            font-size: 1.02rem;
+            color: #4a6e54;
+            margin-bottom: 28px;
+            padding: 20px 22px;
+            background: #fff;
+            border-radius: 16px;
+            border-left: 4px solid #c85a7a;
+            box-shadow: 0 6px 20px rgba(80, 140, 90, 0.08);
+        }
+
+        .statement strong {
+            color: #1e4a2e;
+        }
+
+        .faq {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 28px;
+        }
+
+        details {
+            background: #fff;
+            border: 1px solid rgba(100, 170, 110, 0.3);
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 4px 16px rgba(80, 140, 90, 0.06);
+        }
+
+        details[open] {
+            border-color: rgba(92, 184, 108, 0.55);
+            box-shadow: 0 8px 24px rgba(80, 140, 90, 0.12);
+        }
+
+        summary {
+            list-style: none;
+            cursor: pointer;
+            padding: 18px 20px;
+            font-weight: 700;
+            font-size: 0.98rem;
+            color: #1e4a2e;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            user-select: none;
+        }
+
+        summary::-webkit-details-marker {
+            display: none;
+        }
+
+        summary::after {
+            content: "+";
+            flex-shrink: 0;
+            width: 28px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            background: rgba(120, 190, 130, 0.25);
+            color: #2d6b3a;
+            font-size: 1.1rem;
+            font-weight: 800;
+            transition: transform 0.2s, background 0.2s;
+        }
+
+        details[open] summary::after {
+            content: "−";
+            background: rgba(200, 90, 122, 0.2);
+            color: #9a4060;
+        }
+
+        .answer {
+            padding: 0 20px 18px;
+            font-size: 0.93rem;
+            color: #5a7a62;
+        }
+
+        .answer p + p {
+            margin-top: 10px;
+        }
+
+        .dual-panel {
+            display: grid;
+            gap: 14px;
+            margin-bottom: 28px;
+        }
+
+        @media (min-width: 520px) {
+            .dual-panel {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .panel {
+            padding: 20px;
+            border-radius: 16px;
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+        .panel.green {
+            border: 2px solid rgba(92, 184, 108, 0.4);
+        }
+
+        .panel.rose {
+            border: 2px solid rgba(200, 120, 150, 0.35);
+        }
+
+        .panel h3 {
+            font-size: 0.78rem;
+            font-weight: 800;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .panel.green h3 {
+            color: #3a9a4a;
+        }
+
+        .panel.rose h3 {
+            color: #c85a7a;
+        }
+
+        .panel p {
+            font-size: 0.9rem;
+            color: #5a7a62;
+        }
+
+        .effective {
+            text-align: center;
+            font-size: 0.82rem;
+            color: #6a9070;
+            margin-bottom: 24px;
+        }
+
+        .nav-home {
+            text-align: center;
+        }
+
+        .nav-home a {
+            display: inline-block;
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: #fff;
+            text-decoration: none;
+            padding: 14px 28px;
+            border-radius: 12px;
+            background: linear-gradient(180deg, #5cb86c 0%, #3a9a4a 100%);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            box-shadow: 0 8px 22px rgba(60, 140, 80, 0.3);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .nav-home a:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 28px rgba(60, 140, 80, 0.35);
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header-band">
+        <h1>Beauties Item Sort — Privacy</h1>
+        <p>How this game handles information on your device</p>
+    </header>
+
+    <div class="main">
+        <div class="at-a-glance">
+            <span class="badge">No account required</span>
+            <span class="badge">App Store: data not collected</span>
+            <span class="badge rose">May show ads</span>
+        </div>
+
+        <p class="statement">
+            <strong>This policy describes Beauties Item Sort only.</strong>
+            It is written in plain English for players and families. The game is available on the Apple App Store;
+            Apple’s download, billing, and device services follow Apple’s own privacy rules separately from this page.
+        </p>
+
+        <div class="faq">
+            <details>
+                <summary>Do I need an account to play?</summary>
+                <div class="answer">
+                    <p>No. Beauties Item Sort does not ask you to register a separate profile to enjoy shop organization, packing, and delivery gameplay.</p>
+                    <p>Progress such as unlocked collections, layout progress, and session state may be stored locally on your iPhone or iPad so you can continue where you left off.</p>
+                </div>
+            </details>
+
+            <details>
+                <summary>What information does the game collect?</summary>
+                <div class="answer">
+                    <p>According to the App Store “App Privacy” label for Beauties Item Sort, the developer does not collect data from you through the app as Apple defines data collection.</p>
+                    <p>If that label changes after an update, the listing on the App Store is the primary reference Apple shows to users. Always compare this page with the store listing for the version you have installed.</p>
+                </div>
+            </details>
+
+            <details>
+                <summary>Where is gameplay data stored?</summary>
+                <div class="answer">
+                    <p>Order progress, shop upgrades, and similar gameplay details typically remain inside the app’s sandbox on your device. Deleting the app or clearing its data in iOS Settings removes that local storage.</p>
+                    <p>We do not describe personal home addresses, private blogs, or unrelated websites here—only product-level behavior relevant to the game.</p>
+                </div>
+            </details>
+
+            <details>
+                <summary>Advertising in the app</summary>
+                <div class="answer">
+                    <p>The App Store indicates that Beauties Item Sort may contain advertising. When ads are shown, third-party ad partners may process limited technical information under their own policies.</p>
+                    <p>You can review iOS Settings → Privacy &amp; Security and Screen Time controls to manage tracking and content options where Apple provides them.</p>
+                </div>
+            </details>
+
+            <details>
+                <summary>Children and family devices</summary>
+                <div class="answer">
+                    <p>The game is rated 4+. If younger players share a family iPad or iPhone, use Apple’s parental controls for installs, in-app purchases, and screen time in addition to reading this overview.</p>
+                </div>
+            </details>
+
+            <details>
+                <summary>Changes after updates</summary>
+                <div class="answer">
+                    <p>Future versions might add online features, analytics, or sign-in options that change how data is handled. If that happens, this page will be updated and the App Store privacy label should be checked again.</p>
+                    <p>Gameplay improvements—such as performance fixes or ad integration noted in release notes—do not by themselves change the summary above unless the store label or in-app behavior changes.</p>
+                </div>
+            </details>
+        </div>
+
+        <div class="dual-panel">
+            <div class="panel green">
+                <h3>Your controls</h3>
+                <p>Uninstall Beauties Item Sort to remove its local data from the device. For Apple ID and system privacy, use Settings on your iPhone or iPad.</p>
+            </div>
+            <div class="panel rose">
+                <h3>Not legal advice</h3>
+                <p>This page is a readable summary for the game. It does not replace mandatory disclosures in your region or Apple’s App Store terms.</p>
+            </div>
+        </div>
+
+        <p class="effective">Last updated for Beauties Item Sort · English overview for App Store players</p>
+
+        <nav class="nav-home">
+            <a href="index.html">Back to game overview</a>
+        </nav>
+    </div>
+</body>
+
+</html>
