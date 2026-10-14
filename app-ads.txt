@@ -1,9 +1,10 @@
-google.com, pub-3486421692705601, DIRECT, f08c47fec0942fa0
+google.com, pub-6212543090207232, DIRECT, f08c47fec0942fa0
 e-planning.net, 2f3a04630ba9ba3f, RESELLER, c1ba615865ed87b2
 pubmatic.com, 165157, RESELLER, 5d62403b186f2ace
 rubiconproject.com, 27842, RESELLER, 0bfd66d529a55807
 triplelift.com, 14127, RESELLER, 6c33edb13117fd86
 opera.com, pub9166643429696, RESELLER, 55a0c5fd61378de3
+yango-ads.com, 330256285, DIRECT
 lijit.com, 584539, RESELLER, fafdf38b16bf6b2b
 openx.com, 562174952, RESELLER, 6a698e2ec38604c6
 rubiconproject.com, 17476, RESELLER, 0bfd66d529a55807
@@ -21,7 +22,6 @@ pubnative.net, 1017356, RESELLER, d641df8625486a7b
 sharethrough.com, Fjkl1tSU, RESELLER, d53b998a7bd4ecd2
 smartadserver.com, 5418, RESELLER, 060d053dcf45cbf3
 video.unrulymedia.com, 475093422, RESELLER, 98c21ef9a666c68b
-yandex.com, 330299081, DIRECT
 improvedigital.com, 2534, RESELLER
 pubmatic.com, 161136, RESELLER, 5d62403b186f2ace
 video.unrulymedia.com, 3948367200, RESELLER, 98c21ef9a666c68b
@@ -101,6 +101,7 @@ rubiconproject.com, 27136, RESELLER, 0bfd66d529a55807
 adingenious.com, 75075, RESELLER
 media.net, 8CUSC3UJ7, RESELLER, 818f58666cabc936
 media.net, 8CU47MDK1, RESELLER, 818f58666cabc936
+yandex.com, 330256285, DIRECT
 lijit.com, 417620, RESELLER, fafdf38b16bf6b2b
 smartadserver.com, 4568, RESELLER, 060d053dcf45cbf3
 opera.com, pub10014056052800, RESELLER, 55a0c5fd61378de3
@@ -137,7 +138,6 @@ adingo.jp, 33045, RESELLER
 rubiconproject.com, 17960, RESELLER, 0bfd66d529a55807
 mangomob.net, 5000671969, RESELLER
 rubiconproject.com, 17608, RESELLER, 0bfd66d529a55807
-yango-ads.com, 330299081, DIRECT
 openx.com, 559912325, RESELLER, 6a698e2ec38604c6
 prado.co, 15614, RESELLER
 33across.com, 001Pg00001EvjctIAB, RESELLER, bbea06d9c4d2853c
